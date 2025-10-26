@@ -1,139 +1,50 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const SmartMenuApp());
 }
 
-// Paleta de colores usndo material design 3
-class AppColors {
-  // Primary Palette 
-  static const Color primary = Color(0xFF3862F6);
-  static const Color onPrimary = Color(0xFFFFFFFF);
-  static const Color primaryContainer = Color(0xFFDDE1FF);
-  static const Color onPrimaryContainer = Color(0xFF001258);
-  
-  // Secondary Palette 
-  static const Color secondary = Color(0xFF00B4D8);
-  static const Color onSecondary = Color(0xFFFFFFFF);
-  static const Color secondaryContainer = Color(0xFFBFE9FF);
-  static const Color onSecondaryContainer = Color(0xFF001F2A);
-  
-  // Tertiary Palette
-  static const Color tertiary = Color(0xFF8B5CF6);
-  static const Color onTertiary = Color(0xFFFFFFFF);
-  static const Color tertiaryContainer = Color(0xFFEBDDFF);
-  static const Color onTertiaryContainer = Color(0xFF2A0845);
-  
-  // Error Palette 
-  static const Color error = Color(0xFFF59E0B);
-  static const Color onError = Color(0xFFFFFFFF);
-  static const Color errorContainer = Color(0xFFFFEDCC);
-  static const Color onErrorContainer = Color(0xFF3D2E00);
-  
-  // Success 
-  static const Color success = Color(0xFF10B981);
-  static const Color onSuccess = Color(0xFFFFFFFF);
-  static const Color successContainer = Color(0xFFA7F3D0);
-  static const Color onSuccessContainer = Color(0xFF002114);
-  
-  // Surface Colors 
-  static const Color surface = Color(0xFFFEFBFF);
-  static const Color onSurface = Color(0xFF1B1B1F);
-  static const Color surfaceVariant = Color(0xFFE4E1EC);
-  static const Color onSurfaceVariant = Color(0xFF46464F);
-  
-  // Background
-  static const Color background = Color(0xFFFEFBFF);
-  static const Color onBackground = Color(0xFF1B1B1F);
-  
-  // Outline
-  static const Color outline = Color(0xFF777680);
-  static const Color outlineVariant = Color(0xFFC7C5D0);
-  
-  // Surface Containers
-  static const Color surfaceContainer = Color(0xFFF2F0F4);
-  static const Color surfaceContainerHigh = Color(0xFFECEAEE);
-  static const Color surfaceContainerHighest = Color(0xFFE6E1E9);
+class SmartMenuColors {
+  static const Color primaryGreen = Color(0xFF16F877);
+  static const Color primaryTeal = Color(0xFF016F77);
+  static const Color accentOrange = Color(0xFFFF8606);
+  static const Color neutralGray = Color(0xFF7F7F7F);
+  static const Color white = Color(0xFFFFFFFF);
+  static const Color black = Color(0xFF000000);
+  static const Color darkBackground = Color(0xFF0A0A0A);
+  static const Color cardBackground = Color(0xFF1A1A1A);
+  static const Color inputBackground = Color(0xFF2A2A2A);
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class SmartMenuApp extends StatelessWidget {
+  const SmartMenuApp({super.key});
 
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+      ),
+    );
+
     return MaterialApp(
-      title: 'UX Práctica - Login',
+      title: 'SmartMenu',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
-        colorScheme: ColorScheme.light(
-          primary: AppColors.primary,
-          onPrimary: AppColors.onPrimary,
-          primaryContainer: AppColors.primaryContainer,
-          onPrimaryContainer: AppColors.onPrimaryContainer,
-          secondary: AppColors.secondary,
-          onSecondary: AppColors.onSecondary,
-          secondaryContainer: AppColors.secondaryContainer,
-          onSecondaryContainer: AppColors.onSecondaryContainer,
-          tertiary: AppColors.tertiary,
-          onTertiary: AppColors.onTertiary,
-          tertiaryContainer: AppColors.tertiaryContainer,
-          onTertiaryContainer: AppColors.onTertiaryContainer,
-          error: AppColors.error,
-          onError: AppColors.onError,
-          errorContainer: AppColors.errorContainer,
-          onErrorContainer: AppColors.onErrorContainer,
-          surface: AppColors.surface,
-          onSurface: AppColors.onSurface,
-          surfaceVariant: AppColors.surfaceVariant,
-          onSurfaceVariant: AppColors.onSurfaceVariant,
-          background: AppColors.background,
-          onBackground: AppColors.onBackground,
-          outline: AppColors.outline,
-          outlineVariant: AppColors.outlineVariant,
-          surfaceContainer: AppColors.surfaceContainer,
-          surfaceContainerHigh: AppColors.surfaceContainerHigh,
-          surfaceContainerHighest: AppColors.surfaceContainerHighest,
-        ),
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: AppColors.surfaceContainer,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: AppColors.outline),
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: AppColors.outlineVariant),
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: AppColors.primary, width: 2),
-          ),
-          errorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide(color: AppColors.error),
-          ),
-          labelStyle: TextStyle(color: AppColors.onSurfaceVariant),
-          hintStyle: TextStyle(color: AppColors.onSurfaceVariant),
-        ),
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.primary,
-            foregroundColor: AppColors.onPrimary,
-            elevation: 3,
-            shadowColor: AppColors.primary.withOpacity(0.3),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-            padding: const EdgeInsets.symmetric(vertical: 16),
-          ),
-        ),
-        textButtonTheme: TextButtonThemeData(
-          style: TextButton.styleFrom(
-            foregroundColor: AppColors.primary,
-            textStyle: const TextStyle(fontWeight: FontWeight.w600),
-          ),
+        textTheme: GoogleFonts.poppinsTextTheme(),
+        scaffoldBackgroundColor: SmartMenuColors.darkBackground,
+        colorScheme: const ColorScheme.dark(
+          primary: SmartMenuColors.primaryGreen,
+          secondary: SmartMenuColors.primaryTeal,
+          tertiary: SmartMenuColors.accentOrange,
+          surface: SmartMenuColors.cardBackground,
+          onPrimary: SmartMenuColors.black,
+          onSecondary: SmartMenuColors.white,
+          onSurface: SmartMenuColors.white,
         ),
       ),
       home: const LoginScreen(),
@@ -148,35 +59,226 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> {
-  final _formKey = GlobalKey<FormState>();
-  final _usuarioController = TextEditingController();
+class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin {
+  final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  bool _obscurePassword = true;
+  final _formKey = GlobalKey<FormState>();
+  
+  bool _isPasswordVisible = false;
+  bool _isLoading = false;
+  bool _rememberMe = false;
+  
+  late AnimationController _fadeController;
+  late AnimationController _slideController;
+  late Animation<double> _fadeAnimation;
+  late Animation<Offset> _slideAnimation;
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeAnimations();
+  }
+
+  void _initializeAnimations() {
+    _fadeController = AnimationController(
+      duration: const Duration(milliseconds: 1500),
+      vsync: this,
+    );
+    
+    _slideController = AnimationController(
+      duration: const Duration(milliseconds: 1200),
+      vsync: this,
+    );
+
+    _fadeAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(
+      parent: _fadeController,
+      curve: Curves.easeInOut,
+    ));
+
+    _slideAnimation = Tween<Offset>(
+      begin: const Offset(0, 0.3),
+      end: Offset.zero,
+    ).animate(CurvedAnimation(
+      parent: _slideController,
+      curve: Curves.easeOutCubic,
+    ));
+
+    _fadeController.forward();
+    _slideController.forward();
+  }
 
   @override
   void dispose() {
-    _usuarioController.dispose();
+    _emailController.dispose();
     _passwordController.dispose();
+    _fadeController.dispose();
+    _slideController.dispose();
     super.dispose();
   }
 
-  void _handleLogin() {
-    if (_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Iniciando sesión...'),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+  Future<void> _performLogin() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    setState(() => _isLoading = true);
+    
+    await Future.delayed(const Duration(seconds: 2));
+    
+    if (mounted) {
+      setState(() => _isLoading = false);
+      _showSuccessMessage();
     }
   }
 
-  void _handleForgotPassword() {
+  void _showSuccessMessage() {
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Recuperación de contraseña'),
+      SnackBar(
+        content: Row(
+          children: [
+            Icon(Icons.check_circle, color: SmartMenuColors.primaryGreen),
+            const SizedBox(width: 12),
+            const Text('¡Bienvenido a SmartMenu!'),
+          ],
+        ),
+        backgroundColor: SmartMenuColors.cardBackground,
         behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+      ),
+    );
+  }
+
+  Widget _buildLogo() {
+    return Container(
+      width: 120,
+      height: 120,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(30),
+        boxShadow: [
+          BoxShadow(
+            color: SmartMenuColors.primaryGreen.withValues(alpha: 0.3),
+            blurRadius: 20,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(30),
+        child: Image.asset(
+          'images/marca.jpg',
+          width: 120,
+          height: 120,
+          fit: BoxFit.cover,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCustomTextField({
+    required TextEditingController controller,
+    required String label,
+    required String hint,
+    required IconData icon,
+    bool isPassword = false,
+    String? Function(String?)? validator,
+  }) {
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: SmartMenuColors.black.withValues(alpha: 0.1),
+            blurRadius: 10,
+            offset: const Offset(0, 5),
+          ),
+        ],
+      ),
+      child: TextFormField(
+        controller: controller,
+        obscureText: isPassword && !_isPasswordVisible,
+        validator: validator,
+        style: const TextStyle(
+           color: SmartMenuColors.white,
+           fontSize: 16,
+         ),
+        decoration: InputDecoration(
+          labelText: label,
+          hintText: hint,
+          prefixIcon: Icon(icon, color: SmartMenuColors.primaryGreen),
+          suffixIcon: isPassword
+              ? IconButton(
+                  icon: Icon(
+                    _isPasswordVisible ? Icons.visibility_off : Icons.visibility,
+                    color: SmartMenuColors.neutralGray,
+                  ),
+                  onPressed: () => setState(() => _isPasswordVisible = !_isPasswordVisible),
+                )
+              : null,
+          filled: true,
+          fillColor: SmartMenuColors.inputBackground,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: BorderSide.none,
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: BorderSide(color: SmartMenuColors.neutralGray.withValues(alpha: 0.3)),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: const BorderSide(color: SmartMenuColors.primaryGreen, width: 2),
+          ),
+          labelStyle: const TextStyle(color: SmartMenuColors.neutralGray),
+          hintStyle: TextStyle(color: SmartMenuColors.neutralGray.withValues(alpha: 0.7)),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLoginButton() {
+    return Container(
+      width: double.infinity,
+      height: 56,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [SmartMenuColors.primaryGreen, SmartMenuColors.primaryTeal],
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+        ),
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: SmartMenuColors.primaryGreen.withOpacity(0.4),
+            blurRadius: 15,
+            offset: const Offset(0, 8),
+          ),
+        ],
+      ),
+      child: ElevatedButton(
+        onPressed: _isLoading ? null : _performLogin,
+        style: ElevatedButton.styleFrom(
+          backgroundColor: Colors.transparent,
+          shadowColor: Colors.transparent,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        ),
+        child: _isLoading
+            ? const SizedBox(
+                width: 24,
+                height: 24,
+                child: CircularProgressIndicator(
+                  color: SmartMenuColors.black,
+                  strokeWidth: 2,
+                ),
+              )
+            : const Text(
+                'Iniciar Sesión',
+                 style: TextStyle(
+                   fontSize: 18,
+                   fontWeight: FontWeight.w600,
+                   color: SmartMenuColors.black,
+                 ),
+              ),
       ),
     );
   }
@@ -184,186 +286,152 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 40.0),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(
-                  maxWidth: 400,
-                ),
+      body: Container(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              SmartMenuColors.darkBackground,
+              SmartMenuColors.cardBackground.withOpacity(0.8),
+              SmartMenuColors.darkBackground,
+            ],
+          ),
+        ),
+        child: SafeArea(
+          child: FadeTransition(
+            opacity: _fadeAnimation,
+            child: SlideTransition(
+              position: _slideAnimation,
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
                 child: Form(
                   key: _formKey,
                   child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                        // Logo circular
-                        Center(
-                          child: Container(
-                            width: 100,
-                            height: 100,
-                            decoration: BoxDecoration(
-                              color: AppColors.primary.withOpacity(0.1),
-                              shape: BoxShape.circle,
-                            ),
-                            child: ClipOval(
-                              child: Image.asset(
-                                'images/logo.png',
-                                width: 100,
-                                height: 100,
-                                fit: BoxFit.cover,
+                      const SizedBox(height: 40),
+                      
+                      _buildLogo(),
+                      
+                      const SizedBox(height: 40),
+                      
+                      ShaderMask(
+                        shaderCallback: (bounds) => LinearGradient(
+                          colors: [SmartMenuColors.primaryGreen, SmartMenuColors.primaryTeal],
+                        ).createShader(bounds),
+                        child: const Text(
+                           'SmartMenu',
+                           style: TextStyle(
+                             fontSize: 36,
+                             fontWeight: FontWeight.w700,
+                             color: SmartMenuColors.white,
+                           ),
+                         ),
+                      ),
+                      
+                      const SizedBox(height: 12),
+                      
+                      Text(
+                         'Accede a tu cuenta',
+                         style: TextStyle(
+                           fontSize: 16,
+                           color: SmartMenuColors.neutralGray.withOpacity(0.8),
+                         ),
+                       ),
+                      
+                      const SizedBox(height: 50),
+                      
+                      _buildCustomTextField(
+                        controller: _emailController,
+                        label: 'Email',
+                        hint: 'Ingresa tu email',
+                        icon: Icons.email_outlined,
+                        validator: (value) {
+                          if (value?.isEmpty ?? true) return 'Email requerido';
+                          if (!RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$').hasMatch(value!)) {
+                            return 'Email inválido';
+                          }
+                          return null;
+                        },
+                      ),
+                      
+                      const SizedBox(height: 24),
+                      
+                      _buildCustomTextField(
+                        controller: _passwordController,
+                        label: 'Contraseña',
+                        hint: 'Ingresa tu contraseña',
+                        icon: Icons.lock_outline,
+                        isPassword: true,
+                        validator: (value) {
+                          if (value?.isEmpty ?? true) return 'Contraseña requerida';
+                          if (value!.length < 6) return 'Mínimo 6 caracteres';
+                          return null;
+                        },
+                      ),
+                      
+                      const SizedBox(height: 20),
+                      
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              Checkbox(
+                                value: _rememberMe,
+                                onChanged: (value) => setState(() => _rememberMe = value ?? false),
+                                activeColor: SmartMenuColors.primaryGreen,
+                                checkColor: SmartMenuColors.black,
                               ),
-                            ),
+                              const Text(
+                                 'Recordarme',
+                                 style: TextStyle(
+                                   color: SmartMenuColors.neutralGray,
+                                 ),
+                               ),
+                            ],
                           ),
-                        ),
-                        const SizedBox(height: 32),
-
-                        // Título con gradiente
-                        ShaderMask(
-                          shaderCallback: (bounds) => LinearGradient(
-                            colors: [AppColors.primary, AppColors.secondary],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ).createShader(bounds),
-                          child: Text(
-                            'Bienvenido',
-                            style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
-                            textAlign: TextAlign.center,
+                          TextButton(
+                            onPressed: () {},
+                            child: const Text(
+                               '¿Olvidaste tu contraseña?',
+                               style: TextStyle(
+                                 color: SmartMenuColors.accentOrange,
+                                 fontWeight: FontWeight.w500,
+                               ),
+                             ),
                           ),
-                        ),
-                        const SizedBox(height: 8),
-
-                        // Subtítulo
-                        Text(
-                          'Inicia sesión para continuar',
-                          style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            color: AppColors.onSurfaceVariant,
+                        ],
+                      ),
+                      
+                      const SizedBox(height: 40),
+                      
+                      _buildLoginButton(),
+                      
+                      const SizedBox(height: 30),
+                      
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                             '¿No tienes cuenta? ',
+                             style: TextStyle(
+                               color: SmartMenuColors.neutralGray.withOpacity(0.8),
+                             ),
+                           ),
+                          TextButton(
+                            onPressed: () {},
+                            child: const Text(
+                               'Regístrate',
+                               style: TextStyle(
+                                 color: SmartMenuColors.primaryGreen,
+                                 fontWeight: FontWeight.w600,
+                               ),
+                             ),
                           ),
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 40),
-
-                        TextFormField(
-                          controller: _usuarioController,
-                          decoration: InputDecoration(
-                            labelText: 'Usuario',
-                            hintText: 'Ingresa tu usuario',
-                            prefixIcon: Icon(
-                              Icons.person_outline,
-                              color: AppColors.primary,
-                            ),
-                          ),
-                          keyboardType: TextInputType.emailAddress,
-                          textInputAction: TextInputAction.next,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Por favor ingresa tu usuario';
-                            }
-                            return null;
-                          },
-                        ),
-                        const SizedBox(height: 16),
-
-                        TextFormField(
-                          controller: _passwordController,
-                          decoration: InputDecoration(
-                            labelText: 'Contraseña',
-                            hintText: 'Ingresa tu contraseña',
-                            prefixIcon: Icon(
-                              Icons.lock_outline,
-                              color: AppColors.primary,
-                            ),
-                            suffixIcon: IconButton(
-                              icon: Icon(
-                                _obscurePassword
-                                  ? Icons.visibility_outlined
-                                  : Icons.visibility_off_outlined,
-                                color: AppColors.onSurfaceVariant,
-                              ),
-                              onPressed: () {
-                                setState(() {
-                                  _obscurePassword = !_obscurePassword;
-                                });
-                              },
-                            ),
-                          ),
-                          obscureText: _obscurePassword,
-                          textInputAction: TextInputAction.done,
-                          onFieldSubmitted: (_) => _handleLogin(),
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return 'Por favor ingresa tu contraseña';
-                            }
-                            if (value.length < 6) {
-                              return 'La contraseña debe tener al menos 6 caracteres';
-                            }
-                            return null;
-                          },
-                        ),
-                        const SizedBox(height: 16),
-
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: TextButton(
-                            onPressed: _handleForgotPassword,
-                            child: Text(
-                              '¿Olvidaste tu contraseña?',
-                              style: TextStyle(color: AppColors.secondary),
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-
-                        ElevatedButton(
-                          onPressed: _handleLogin,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.onSurface,
-                            foregroundColor: AppColors.surface,
-                            elevation: 4,
-                            shadowColor: AppColors.onSurface.withOpacity(0.4),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                          ),
-                          child: const Text(
-                            'Iniciar Sesión',
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: 16),
-
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              '¿No tienes cuenta?',
-                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: AppColors.onSurfaceVariant,
-                              ),
-                            ),
-                            TextButton(
-                              onPressed: () {
-                              },
-                              child: Text(
-                                'Regístrate',
-                                style: TextStyle(
-                                  color: AppColors.secondary,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
+                        ],
+                      ),
                     ],
                   ),
                 ),

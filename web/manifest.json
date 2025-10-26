@@ -1,6 +1,6 @@
 {
-    "name": "uxpractica",
-    "short_name": "uxpractica",
+    "name": "SmartMenu",
+    "short_name": "SmartMenu",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
